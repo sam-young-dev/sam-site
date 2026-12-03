@@ -75,7 +75,7 @@
 }
 
 /* Disabled inverts the button: a dark scrim disc with a hairline ring and a
-   dim icon, no lift. Enabled ones are cream discs with a shadow, so the
+   dim icon, no lift. Enabled ones are paper discs with a shadow, so the
    difference reads at a glance, over the dark backdrop or over a photo. */
 .zoom-stage .round-button:disabled {
   cursor: not-allowed;

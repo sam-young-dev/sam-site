@@ -4,7 +4,26 @@
 
     "brand": {
       "primary": {
-        "$value": "{color.amber.800}"
+        "$value": "#1f3a2c"
+      },
+      "paper": {
+        "$value": "#eef0e9"
+      },
+      "lichen": {
+        "$value": "#cfdc8a"
+      },
+      "moss": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.8, 0.15, 116],
+          "hex": "#b9c94b"
+        }
+      },
+      "deep": {
+        "$value": "#142a1f"
+      },
+      "mist": {
+        "$value": "#b3c4b7"
       },
       "dark": {
         "$value": "#171406"
@@ -353,18 +372,18 @@
     "interactive": {
       "fill": {
         "default": {
-          "$value": "{color.brand.primary}"
+          "$value": "{color.brand.lichen}"
         },
         "hover": {
-          "$value": "{color.brand.primary}"
+          "$value": "{color.brand.moss}"
         },
         "active": {
-          "$value": "{color.brand.primary}"
+          "$value": "{color.brand.lichen}"
         }
       },
       "text": {
         "default": {
-          "$value": "{color.white}"
+          "$value": "{color.brand.primary}"
         }
       }
     },

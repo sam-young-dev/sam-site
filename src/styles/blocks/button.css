@@ -1,7 +1,11 @@
 .button {
   --button-bg: var(--color-interactive-fill-default);
   --button-text: var(--color-interactive-text-default);
-  --button-border-color: transparent;
+  /* the fill that wipes in from the left on hover; each variant sets its own */
+  --button-hover-bg: var(--color-interactive-fill-hover);
+  --button-hover-text: var(--button-text);
+  /* the lichen fill is 1.3:1 against the page, so a pine edge holds its shape */
+  --button-border-color: var(--text-ink);
   --button-x-padding: 0.75em;
   --button-y-padding: 0.5em;
   --button-gutter: 0.5ch;
@@ -13,7 +17,12 @@
   position: relative;
   border: var(--stroke-width) solid var(--button-border-color);
   cursor: pointer;
-  background: var(--button-bg);
+  background-color: var(--button-bg);
+  background-image: linear-gradient(var(--button-hover-bg), var(--button-hover-bg));
+  background-repeat: no-repeat;
+  /* from the border edge, so the fill covers under a transparent border too */
+  background-origin: border-box;
+  background-size: 0% 100%;
   color: var(--button-text);
   padding: var(--button-y-padding) var(--button-x-padding);
   text-transform: uppercase;
@@ -38,7 +47,8 @@
 /* hover only where a pointer can actually hover, so taps don't leave it stuck */
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
-    filter: brightness(105%);
+    background-size: 100% 100%;
+    color: var(--button-hover-text);
   }
 }
 
@@ -46,7 +56,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .button {
     transition:
-      filter var(--transition-normal) var(--ease-out),
+      background-size var(--transition-normal) var(--ease-out),
+      color var(--transition-normal) var(--ease-out),
       transform var(--transition-fast) var(--ease-out);
   }
 
@@ -56,19 +67,10 @@
 }
 
 /* Variant exceptions */
-.button[data-button-variant="secondary"] {
-  --button-bg: var(--color-fill-loud);
-  --button-text: var(--color-on-loud);
-  --corner-secondary-color: var(--color-brand-primary);
-}
-
-.button[data-button-variant="brand"] {
-  --button-bg: var(--color-brand-primary);
-  --button-text: var(--color-brand-light);
-}
-
-.button[data-button-variant="border"] {
+/* Outlined, so beside the filled default it reads as the lesser action.
+   secondary and border look the same; they differ in where they are used */
+.button:is([data-button-variant="secondary"], [data-button-variant="border"]) {
   --button-bg: transparent;
   --button-text: var(--text-ink);
-  --button-border-color: var(--text-ink);
+  --button-hover-bg: var(--color-interactive-fill-default);
 }

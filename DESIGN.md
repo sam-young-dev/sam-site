@@ -1,6 +1,6 @@
 # Design system
 
-Warm, flat, editorial. Amber ink (`#92400e`) on cream paper (`#fffbeb`), Cabinet Grotesk type, dashed hairlines instead of boxes, square-cornered uppercase buttons. Light only. Motion is short, ease-out, and exists to confirm input.
+Flat, editorial, trail-map green. Pine ink (`#1f3a2c`) on pale sage paper (`#eef0e9`), lichen (`#cfdc8a`) only on things you press (and the `ins` highlight), Cabinet Grotesk type, dashed hairlines instead of boxes, square-cornered uppercase buttons. Light only. Motion is short, ease-out, and exists to confirm input.
 
 Tokens live in `src/design-tokens/*.json` and are compiled by Sugarcube into `virtual:sugarcube.css`, which `BaseLayout.astro` imports before `src/styles/index.css`. The CSS in `src/styles/` follows CUBE: `compositions/` (layout), `utilities/` (one job), `blocks/` (components), `global/` (element defaults and site-level variables).
 
@@ -8,7 +8,7 @@ A token, variant or class that is not named in these docs does not exist. If you
 
 ## Rules that apply everywhere
 
-1. **Color comes from the layers in [colors.md](docs/design/colors.md).** Never write a hex, `rgb()` or `oklch()` value in a block. Never use a primitive (`--color-amber-*`, `--color-neutral-*`) outside `site-foot.css`.
+1. **Color comes from the layers in [colors.md](docs/design/colors.md).** Never write a hex, `rgb()` or `oklch()` value in a block. Never use a primitive (`--color-amber-*`, `--color-neutral-*`) anywhere.
 2. **Spacing, font size, duration and easing come from tokens.** No raw `px` or `ms` values. Em-based padding inside a component (`0.5em 0.75em`) is allowed because it scales with the font.
 3. **Every interactive element has all three:** a 44px (`2.75rem`) hit area, `:active` press feedback, and hover gated behind `(hover: hover) and (pointer: fine)`. Touch screens have no hover, and an ungated hover sticks after a tap.
 4. **Every transition is gated behind `prefers-reduced-motion: no-preference`.** See [motion.md](docs/design/motion.md).

@@ -97,6 +97,11 @@
   inline-size: auto;
 }
 
+/* the logo fills with currentColor, so it always matches the ink */
+.site-head__brand-icon svg {
+  color: var(--text-ink);
+}
+
 .site-head hr {
   --flow-space: var(--space-md);
   --hr-stroke: var(--stroke-width) solid var(--text-ink);

@@ -1,12 +1,18 @@
 .site-foot {
-  color: var(--color-amber-200);
+  /* the footer's own surface colours: deep pine, with lichen on hover */
+  --foot-surface: var(--color-brand-deep);
+  --foot-text: var(--color-brand-mist);
+  --foot-link: var(--color-brand-paper);
+  --foot-link-hover: var(--color-brand-lichen);
+
+  color: var(--foot-text);
   line-height: var(--leading-body);
   /* dark surface */
   --focus-color: white;
 }
 
 .site-foot__content {
-  background: var(--color-amber-950);
+  background: var(--foot-surface);
   /* Overlap by a subpixel to avoid a hairline seam where this meets
      the mountain shape above, since their heights are both derived
      from fractional aspect-ratio/viewport math. */
@@ -18,13 +24,13 @@
 }
 
 .site-foot a {
-  color: var(--color-amber-50);
+  color: var(--foot-link);
 }
 
 /* hover only where a pointer can actually hover, so taps don't leave it stuck */
 @media (hover: hover) and (pointer: fine) {
   .site-foot a:hover {
-    color: var(--color-amber-300);
+    color: var(--foot-link-hover);
   }
 }
 
@@ -60,7 +66,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background: var(--color-amber-950);
+  background: var(--foot-surface);
   clip-path: polygon(
     0.0% 94.8%, 0.7% 94.7%, 1.4% 92.8%, 2.1% 88.8%, 2.9% 87.0%, 3.6% 86.3%,
     4.3% 82.9%, 5.0% 81.2%, 5.7% 79.5%, 6.4% 77.1%, 7.1% 75.4%, 7.9% 75.3%,
@@ -114,8 +120,8 @@
 
 .site-foot hr {
   --flow-space: var(--space-sm);
-  --hr-stroke: var(--stroke-width) solid var(--color-amber-200);
-  opacity: 0.3;
+  /* mixed toward the surface rather than dimmed with opacity, like --text-quiet */
+  --hr-stroke: var(--stroke-width) solid color-mix(in srgb, var(--foot-text) 30%, var(--foot-surface));
 }
 
 .site-foot .repel {
@@ -144,7 +150,7 @@
 }
 
 .site-foot__brand-icon svg path {
-  fill: var(--color-amber-200);
+  fill: var(--foot-text);
 }
 
 .site-foot__personal-links a {

@@ -23,10 +23,10 @@ Use for the call to action on a page. Navigation inside a sentence is a plain li
 
 Today `.button` is always an `<a>`. Add `target="_blank" rel="noopener noreferrer"` for external URLs.
 
-Variants, set with `data-button-variant`: omit it, `secondary`, `border`. Nothing else works. `brand` is defined in `button.css` but renders identically to the default, so do not use it.
+Variants, set with `data-button-variant`: omit it, `secondary`, `border`. Nothing else works.
 
-- **default (no attribute)** — the single most important action in the view: "View live site", "Download PDF". One per view. Why: two filled ink buttons side by side means nothing has priority.
-- `secondary` — the second action beside a default button (the repo link). Dark neutral fill.
+- **default (no attribute)** — the single most important action in the view: "View live site", "Download PDF". One per view. Lichen fill with a pine edge. Why: two filled lichen buttons side by side means nothing has priority. The edge is there because lichen is 1.3:1 against the page and the fill alone does not hold the button's shape.
+- `secondary` — the second action beside a default button (the repo link). Outlined, and it looks the same as `border`. Why: it used to be a solid pine fill, which was louder than the lichen default beside it, so the second action looked like the first.
 - `border` — outlined, for navigation CTAs that point to a sibling listing: "Browse all photos", "Browse by collection". It sits directly under the page intro (`photography.astro`, `collections.astro`), not at the page bottom. This is the default for a CTA that is not the page's main action.
 
 ```
@@ -51,6 +51,8 @@ Is it the most important action on the screen?
 
 Label text is sentence case in markup; the block uppercases it. Do not type it in caps.
 
+On hover every variant answers with color, never brightness. A fill wipes in from the left (`background-size` 0% → 100%, the same motion as the link underline): moss over the default's lichen, lichen into the outlined `secondary` and `border` variants. To give a new variant a hover, set `--button-hover-bg` and, if the label changes, `--button-hover-text`. Why: `filter: brightness(105%)` on a transparent outline button changed nothing, and on lichen it barely showed.
+
 ## Round button
 
 Use for icon-only circular controls: lightbox close, previous and next photo. Size comes from `--round-button-size` (default `2.5rem`; overlays set `2.75rem`, the photo nav `3.25rem` on phones). A control with text is a `.button` or `.expand-button`.
@@ -71,7 +73,7 @@ It floats over photography, so it is the one element with a shadow and a `--back
 
 Any overlay that shows one image large uses `<ZoomStage />` (`components/core/ZoomStage.astro`), wired with `setupZoomStage()` from `src/lib/zoom-stage.js`. It brings zoom and pan, fullscreen, the round-button toolbar (zoom out, zoom in, fullscreen, close) and, with `nav`, previous/next buttons. Its CSS is the `zoom-stage` block. The project page puts it in a `<dialog class="image-viewer">`; the photography page puts it in `.photo-lightbox`. Do not build a second toolbar or zoom handler.
 
-A disabled round button inside it (zoom out at 1×, previous on a group's first image) inverts: `--scrim` fill, `--stroke-solid` ring, `--color-decorative-stroke` icon, no shadow. Why: the first attempt, `--color-fill-normal` on the cream disc, was too close to the enabled look to read as disabled.
+A disabled round button inside it (zoom out at 1×, previous on a group's first image) inverts: `--scrim` fill, `--stroke-solid` ring, `--color-decorative-stroke` icon, no shadow. Why: the first attempt, `--color-fill-normal` on the paper disc, was too close to the enabled look to read as disabled.
 
 Previous/next on the project page step through one gallery group (`.gallery-grid`) and stop at its ends. They never jump to an image in another group, and a standalone image shows no arrows.
 

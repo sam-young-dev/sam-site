@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LogoIconLight from '../assets/logo-amber-large.svg?raw';
 import Contour from '../components/contour/Contour.astro';
 import { siteData } from '../data/site-data';
 import ProjectCard from '../components/core/ProjectCard.astro';
@@ -25,10 +24,7 @@ const featuredPhotos = featuredPhotoSlugs
 
     <div class="hero-content-container">
       <div class="hero-content" data-motion="stagger">
-        <h1 class="hero-content__heading">
-          <span class="hero-content__icon" set:html={LogoIconLight} />
-          Sam Young
-        </h1>
+        <h1 class="hero-content__heading">Sam Young</h1>
         <p style="--i: 1">Developer</p>
         <p style="--i: 2">Designer</p>
         <p style="--i: 3">Artist</p>
