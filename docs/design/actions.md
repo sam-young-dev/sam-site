@@ -23,9 +23,9 @@ Use for the call to action on a page. Navigation inside a sentence is a plain li
 
 Today `.button` is always an `<a>`. Add `target="_blank" rel="noopener noreferrer"` for external URLs.
 
-Variants, set with `data-button-variant`: omit it, `secondary`, `border`. Nothing else works. `brand` is defined in `button.css` but renders identically to the default, so do not use it.
+Variants, set with `data-button-variant`: omit it, `secondary`, `border`. Nothing else works. `brand` is defined in `button.css` (pine fill, white text) but nothing uses it, so do not use it.
 
-- **default (no attribute)** — the single most important action in the view: "View live site", "Download PDF". One per view. Why: two filled ink buttons side by side means nothing has priority.
+- **default (no attribute)** — the single most important action in the view: "View live site", "Download PDF". One per view. Why: two filled lichen buttons side by side means nothing has priority.
 - `secondary` — the second action beside a default button (the repo link). Dark neutral fill.
 - `border` — outlined, for navigation CTAs that point to a sibling listing: "Browse all photos", "Browse by collection". It sits directly under the page intro (`photography.astro`, `collections.astro`), not at the page bottom. This is the default for a CTA that is not the page's main action.
 
@@ -71,7 +71,7 @@ It floats over photography, so it is the one element with a shadow and a `--back
 
 Any overlay that shows one image large uses `<ZoomStage />` (`components/core/ZoomStage.astro`), wired with `setupZoomStage()` from `src/lib/zoom-stage.js`. It brings zoom and pan, fullscreen, the round-button toolbar (zoom out, zoom in, fullscreen, close) and, with `nav`, previous/next buttons. Its CSS is the `zoom-stage` block. The project page puts it in a `<dialog class="image-viewer">`; the photography page puts it in `.photo-lightbox`. Do not build a second toolbar or zoom handler.
 
-A disabled round button inside it (zoom out at 1×, previous on a group's first image) inverts: `--scrim` fill, `--stroke-solid` ring, `--color-decorative-stroke` icon, no shadow. Why: the first attempt, `--color-fill-normal` on the cream disc, was too close to the enabled look to read as disabled.
+A disabled round button inside it (zoom out at 1×, previous on a group's first image) inverts: `--scrim` fill, `--stroke-solid` ring, `--color-decorative-stroke` icon, no shadow. Why: the first attempt, `--color-fill-normal` on the paper disc, was too close to the enabled look to read as disabled.
 
 Previous/next on the project page step through one gallery group (`.gallery-grid`) and stop at its ends. They never jump to an image in another group, and a standalone image shows no arrows.
 

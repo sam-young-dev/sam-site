@@ -46,6 +46,11 @@
   inline-size: auto;
 }
 
+/* the logo fills with currentColor, so it always matches the ink */
+.hero-content__icon svg {
+  color: var(--text-ink);
+}
+
 
 @keyframes hero-content-in {
   to {
