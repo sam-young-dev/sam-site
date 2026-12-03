@@ -4,7 +4,8 @@
   /* the fill that wipes in from the left on hover; each variant sets its own */
   --button-hover-bg: var(--color-interactive-fill-hover);
   --button-hover-text: var(--button-text);
-  --button-border-color: transparent;
+  /* the lichen fill is 1.3:1 against the page, so a pine edge holds its shape */
+  --button-border-color: var(--text-ink);
   --button-x-padding: 0.75em;
   --button-y-padding: 0.5em;
   --button-gutter: 0.5ch;
@@ -66,18 +67,10 @@
 }
 
 /* Variant exceptions */
-/* Pine, so the pair beside the lichen default stays in the brand greens.
-   Hover keeps the fill and turns the label lichen */
-.button[data-button-variant="secondary"] {
-  --button-bg: var(--color-brand-primary);
-  --button-text: var(--color-brand-light);
-  --button-hover-bg: var(--color-brand-primary);
-  --button-hover-text: var(--color-interactive-fill-default);
-}
-
-.button[data-button-variant="border"] {
+/* Outlined, so beside the filled default it reads as the lesser action.
+   secondary and border look the same; they differ in where they are used */
+.button:is([data-button-variant="secondary"], [data-button-variant="border"]) {
   --button-bg: transparent;
   --button-text: var(--text-ink);
-  --button-border-color: var(--text-ink);
   --button-hover-bg: var(--color-interactive-fill-default);
 }

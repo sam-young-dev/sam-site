@@ -185,7 +185,7 @@ dd {
 
 blockquote {
   margin-inline: 0;
-  color: var(--color-foreground-inverse);
+  color: var(--text-quiet);
 }
 
 blockquote footer {

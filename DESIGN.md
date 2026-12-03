@@ -1,6 +1,6 @@
 # Design system
 
-Flat, editorial, trail-map green. Pine ink (`#1f3a2c`) on pale sage paper (`#eef0e9`), lichen (`#cfdc8a`) only on things you press, Cabinet Grotesk type, dashed hairlines instead of boxes, square-cornered uppercase buttons. Light only. Motion is short, ease-out, and exists to confirm input.
+Flat, editorial, trail-map green. Pine ink (`#1f3a2c`) on pale sage paper (`#eef0e9`), lichen (`#cfdc8a`) only on things you press (and the `ins` highlight), Cabinet Grotesk type, dashed hairlines instead of boxes, square-cornered uppercase buttons. Light only. Motion is short, ease-out, and exists to confirm input.
 
 Tokens live in `src/design-tokens/*.json` and are compiled by Sugarcube into `virtual:sugarcube.css`, which `BaseLayout.astro` imports before `src/styles/index.css`. The CSS in `src/styles/` follows CUBE: `compositions/` (layout), `utilities/` (one job), `blocks/` (components), `global/` (element defaults and site-level variables).
 
