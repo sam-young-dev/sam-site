@@ -27,30 +27,10 @@
 }
 
 .hero-content__heading {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
   /* large display text wants tighter tracking and leading */
   letter-spacing: -0.02em;
   line-height: 1.05;
 }
-
-.hero-content__icon {
-  display: inline-flex;
-  block-size: 2em;
-  inline-size: auto;
-}
-
-.hero-content__icon svg {
-  block-size: 100%;
-  inline-size: auto;
-}
-
-/* the logo fills with currentColor, so it always matches the ink */
-.hero-content__icon svg {
-  color: var(--text-ink);
-}
-
 
 @keyframes hero-content-in {
   to {

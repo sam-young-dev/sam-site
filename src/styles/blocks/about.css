@@ -63,7 +63,7 @@ on the date's first line instead of the body text's. */
 .timeline__title {
   margin-block-start: 0.2em;
   font-size: var(--size-step-2);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
 }
 
 /* FEATURED PHOTOS
@@ -83,10 +83,13 @@ Photography accents ahead of the photography paragraph. */
 .about-photo-link {
   display: block;
   overflow: hidden;
-  transition: transform var(--transition-normal) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .about-photo-link {
+    transition: transform var(--transition-normal) var(--ease-out);
+  }
+
   .about-photo-link:focus-visible {
     transform: scale(101%);
   }

@@ -120,8 +120,8 @@
 
 .site-foot hr {
   --flow-space: var(--space-sm);
-  --hr-stroke: var(--stroke-width) solid var(--foot-text);
-  opacity: 0.3;
+  /* mixed toward the surface rather than dimmed with opacity, like --text-quiet */
+  --hr-stroke: var(--stroke-width) solid color-mix(in srgb, var(--foot-text) 30%, var(--foot-surface));
 }
 
 .site-foot .repel {
