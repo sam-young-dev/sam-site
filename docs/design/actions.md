@@ -23,10 +23,10 @@ Use for the call to action on a page. Navigation inside a sentence is a plain li
 
 Today `.button` is always an `<a>`. Add `target="_blank" rel="noopener noreferrer"` for external URLs.
 
-Variants, set with `data-button-variant`: omit it, `secondary`, `border`. Nothing else works. `brand` is defined in `button.css` (pine fill, white text) but nothing uses it, so do not use it.
+Variants, set with `data-button-variant`: omit it, `secondary`, `border`. Nothing else works.
 
 - **default (no attribute)** — the single most important action in the view: "View live site", "Download PDF". One per view. Why: two filled lichen buttons side by side means nothing has priority.
-- `secondary` — the second action beside a default button (the repo link). Dark neutral fill.
+- `secondary` — the second action beside a default button (the repo link). Pine fill, white label.
 - `border` — outlined, for navigation CTAs that point to a sibling listing: "Browse all photos", "Browse by collection". It sits directly under the page intro (`photography.astro`, `collections.astro`), not at the page bottom. This is the default for a CTA that is not the page's main action.
 
 ```
@@ -50,6 +50,8 @@ Is it the most important action on the screen?
 ```
 
 Label text is sentence case in markup; the block uppercases it. Do not type it in caps.
+
+On hover every variant answers with color, never brightness. A fill wipes in from the left (`background-size` 0% → 100%, the same motion as the link underline): moss over the default's lichen, lichen into the `border` variant. The `secondary` fill stays pine and its label turns lichen. To give a new variant a hover, set `--button-hover-bg` and, if the label changes, `--button-hover-text`. Why: `filter: brightness(105%)` on a transparent outline button changed nothing, and on lichen it barely showed.
 
 ## Round button
 

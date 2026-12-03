@@ -12,6 +12,13 @@
       "lichen": {
         "$value": "#cfdc8a"
       },
+      "moss": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.8, 0.15, 116],
+          "hex": "#b9c94b"
+        }
+      },
       "deep": {
         "$value": "#142a1f"
       },
@@ -368,7 +375,7 @@
           "$value": "{color.brand.lichen}"
         },
         "hover": {
-          "$value": "{color.brand.lichen}"
+          "$value": "{color.brand.moss}"
         },
         "active": {
           "$value": "{color.brand.lichen}"

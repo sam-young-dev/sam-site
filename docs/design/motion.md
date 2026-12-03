@@ -7,7 +7,7 @@ Motion confirms input or eases a change of state. It is short, uses ease-out, an
 | Token | Value | Use |
 | --- | --- | --- |
 | `--transition-fast` | 75ms | press scale (`:active`) |
-| `--transition-normal` | 150ms | hover: color, filter, underline growth, card image scale |
+| `--transition-normal` | 150ms | hover: color, filter, underline growth, button fill wipe, card image scale |
 | `--transition-medium` | 200ms | zoom steps in the image viewer (`.zoom-stage__image[data-animate]`), a frequent action that 300ms made sluggish |
 | `--transition-slow` | 300ms | appearances: image fade-in, overlays, lightbox, stagger |
 | `--ease-out` | `cubic-bezier(0, 0, 0.2, 1)` | every transition (38 uses) |
@@ -22,7 +22,7 @@ Animate only `transform`, `opacity`, `filter`, `color` and `background-size`. Ne
 
 ```css
 @media (hover: hover) and (pointer: fine) {
-  .button:hover { filter: brightness(105%); }
+  .button:hover { background-size: 100% 100%; }
 }
 ```
 
@@ -32,7 +32,8 @@ Animate only `transform`, `opacity`, `filter`, `color` and `background-size`. Ne
 @media (prefers-reduced-motion: no-preference) {
   .button {
     transition:
-      filter var(--transition-normal) var(--ease-out),
+      background-size var(--transition-normal) var(--ease-out),
+      color var(--transition-normal) var(--ease-out),
       transform var(--transition-fast) var(--ease-out);
   }
 }
@@ -57,7 +58,7 @@ Animate only `transform`, `opacity`, `filter`, `color` and `background-size`. Ne
 Nothing goes below 0.95; it reads as exaggerated. Why three steps: a bigger surface moves more pixels at the same scale, so it needs a smaller change.
 ## Hover effects in use
 
-- Buttons: `filter: brightness(105%)`.
+- Buttons: a fill wipes in from the left (`background-size` 0% → 100%), and the label color can change with it (actions.md).
 - Text controls: color shifts from `--text-quiet` to `--text-ink`.
 - Links: underline grows from 0 to 100% (`background-size`), 150ms.
 - Project cards: the cover image scales to `1.02` inside `.project-card__media` (which clips it) on hover and `:focus-within`. The text never scales, so it stays crisp. The whole card takes `--press-scale-sm` on `:active`.
